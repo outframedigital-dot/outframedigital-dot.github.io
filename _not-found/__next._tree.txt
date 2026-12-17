@@ -1,6 +1,6 @@
-:HL["/_next/static/css/26f62a988d43b606.css","style"]
+:HL["/_next/static/css/fd7fb41c21e00d72.css","style"]
 :HL["/latin.woff2","font",{"crossOrigin":"anonymous"}]
 :HL["/fonts.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"SJHPJzIu3-ZpTDsszKOx1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"_9tQ8mlOH51sMcCMF3Lz8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
