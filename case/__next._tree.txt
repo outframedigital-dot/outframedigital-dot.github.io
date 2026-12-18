@@ -1,0 +1,7 @@
+:HL["/_next/static/css/5a99120ae728009a.css","style"]
+:HL["/latin.woff2","font",{"crossOrigin":"anonymous"}]
+:HL["/fonts.css","style"]
+:HL["/logo.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"case","h":96,"c":"$Q2"}]]
+0:{"b":"UoNCp-qGg6c6h5h6P24Lg","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
