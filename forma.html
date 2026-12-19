@@ -1,34 +1,104 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>СЛОЙ — мастерская кухонь в Астрахани</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#332820;background:#f7f4ed;font:16px Arial}main{display:grid;grid-template-columns:48% 52%;min-height:100svh}article{padding:4vh 5vw;display:flex;flex-direction:column;justify-content:space-between;gap:40px}header,nav,footer,aside,figure div{display:flex;align-items:center;justify-content:space-between;gap:12px}strong{font-size:38px;letter-spacing:-3px}small{font:12px Arial;letter-spacing:1.6px;text-transform:uppercase}h1,h2{font:normal clamp(48px,5.6vw,110px)/1.01 Georgia;letter-spacing:-.055em;margin:28px 0}em{color:#985538}p{line-height:1.6;color:#63574f;max-width:380px;margin:18px 0 32px}button{background:#34291f;color:white;font:16px Arial;cursor:pointer;border:none;padding:19px 24px;transition:.3s}button:hover{background:#995937;color:white}figure{position:relative;margin:0}img{position:absolute;width:100%;height:100%;object-fit:cover}figure div{position:absolute;inset:auto 0 0;padding:100px 5% 40px;color:white;background:linear-gradient(transparent,#170c048c)}nav{border-top:1px solid #c8c0b5;padding-top:22px;justify-content:flex-start}nav button{width:34px;height:34px;padding:0;border-radius:50%;background:var(--tone);border:1px solid #0001}nav button[aria-pressed=true]{outline:1px solid;outline-offset:3px;color:#332820}nav span{margin-left:auto;font-size:14px}figure button{border:1px solid #fff9;border-radius:50%;background:#0002;width:52px;height:52px;padding:0;font-size:24px}figure span{margin-right:auto;font-size:23px}footer{background:#31261f;color:#eee;padding:24px 5%;font-size:13px}a{color:inherit}dialog{border:none;background:#f7f4ed;color:inherit;width:min(94%,510px);padding:32px}dialog::backdrop{background:#21160abb}dialog button{float:right;padding:8px 14px}h2{font-size:40px}input{width:100%;margin:24px 0;accent-color:#925335}output{font:34px Georgia}aside{margin-bottom:20px}
-@media(max-width:780px){main{display:flex;flex-direction:column;position:relative}article{display:contents}header{order:-2;padding:16px 6%}figure{order:-1;height:45svh;min-height:280px}figure div{padding:60px 6% 20px}section{padding:28px 6%}strong{font-size:30px}small{font-size:10px}h1{font-size:12vw;margin:14px 0}p{margin:12px 0 20px}nav{margin:0 6% 28px}footer{flex-wrap:wrap}figure button{width:42px;height:42px}figure span{font-size:18px}}
-figure{overflow:hidden}figure button:hover,section button,.studio button,#export{background:#a94725}section button:hover,.studio button:hover,#export:hover{background:#62301e}#calc{max-height:92svh}#calc h2{margin-top:5px}#calc p{margin:12px 0}#meters{margin:8px 0 16px}.opt{display:block;margin:12px 0}.opt input{width:auto;margin:0 6px 0 0}.opt select{width:100%;padding:10px;font:inherit;background:transparent;margin-top:8px}#summary{white-space:pre-line;font-size:14px}#export{float:none;width:100%;padding:16px}.studio{padding:7vw 5vw;background:#37271d;color:#fff4da;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.studio img{width:100%;position:static;aspect-ratio:4/5}.studio p{color:#ebdac8;margin:12px 0 20px}.studio h2{font-size:clamp(38px,5vw,82px)}.studio details{border-top:1px solid #fff4;padding:20px 0}.studio summary{cursor:pointer}.studio button{margin-top:16px}nav button{transition:.3s}nav button:hover{transform:scale(1.13)}
-@media(max-width:780px){.studio{display:block;padding:44px 6%}.studio img{aspect-ratio:1.55;margin-bottom:32px}#calc{padding:20px}#calc h2{font-size:30px}}
-@media(prefers-reduced-motion:no-preference){#photo{animation:slide .9s ease-out}dialog[open]{animation:open .35s ease-out}@keyframes slide{from{transform:scale(1.1);clip-path:inset(0 100% 0 0)}to{transform:none;clip-path:inset(0)}}@keyframes open{from{opacity:0;transform:translateY(25px)}}}
-</style>
-<main><article><header><strong>СЛОЙ</strong><small>Астрахань　/　Мебель</small></header>
-<section><small>Кухни на заказ　 —　 0<span id="number">1</span> / 03</small><h1>Кухня в тоне<br><em id="tone"></em></h1><p id="description"></p><button onclick="calc.showModal()">Рассчитать стоимость　　 ↗</button></section>
-<nav aria-label="Коллекции"><button style="--tone:#73412a" aria-label="Орех"></button><button style="--tone:#898e71" aria-label="Шалфей"></button><button style="--tone:#eeeae2" aria-label="Мел"></button><span id="rate"></span></nav></article>
-<figure><img id="photo" src="0.png" alt="Кухня с фасадами из ореха"><div><span id="caption" aria-live="polite"></span><button aria-label="Назад" onclick="show(current+2)">←</button><button aria-label="Вперёд" onclick="show(current+1)">→</button></div></figure></main>
-<div class="studio"><img class="reveal" src="shop.png" alt="Мастер собирает деревянный ящик"><div class="reveal"><small>От замера до монтажа</small><h2>Где будет стоять ваша кофемашина?</h2><p>С таких вопросов начинается планировка. Учитываем, где вы завтракаете, какой рукой открываете холодильник и сколько места нужно под посуду.</p>
-<details open><summary>01　 Замер и планировка</summary><p>Отмечаем розетки, трубы и вентиляцию. Проверяем, откроется ли посудомойка рядом с угловым шкафом и останется ли проход у острова.</p></details>
-<details><summary>02　 Образцы и смета</summary><p>Сравниваем фасады при вашем освещении. Показываем, как меняется цена при замене столешницы или фурнитуры. Фиксируем состав комплекта до изготовления.</p></details>
-<details><summary>03　 Сборка и приёмка</summary><p>Регулируем зазоры, проверяем доводчики и открываем каждый ящик вместе с вами. Показываем, как ухаживать за выбранным покрытием.</p></details>
-<button onclick="calc.showModal()">Собрать свою кухню ↗</button></div></div><footer id="authors">Демонстрационная коллекция · Визуализации ИИ<a href="index.html">OUTFRAME / Все проекты ↗</a><a href="https://t.me/outframe_manager" target="_blank" rel="noopener">Авторы · @outframe_manager ↗</a></footer>
-<dialog id="calc"><button aria-label="Закрыть" onclick="calc.close()">✕</button><h2>Расчёт кухни</h2><p id="material"></p><aside><label for="meters">Длина гарнитура</label><b id="size"></b></aside><input type="range" min="1.5" max="8" value="3" step=".1" id="meters" oninput="estimate()"><div oninput="estimate()"><label class="opt">Столешница<select id="topType"><option value="0">Без столешницы</option><option value="6000">Ламинат · 6 000 ₽/м</option><option value="19500">Кварц · 19 500 ₽/м</option></select></label><label class="opt"><input type="checkbox" id="island">Остров 120 × 80 см · 85 000 ₽</label><label class="opt"><input type="checkbox" id="mount">Монтаж · 8% от комплекта</label></div><p id="summary"></p><output id="sum"></output><p>Примерная цена без техники и доставки. Остров включает собственную столешницу.</p><button id="export" onclick="downloadPlan('Слой',material.textContent+' · '+size.textContent+'\n'+summary.textContent+'\nИтого '+sum.textContent)">Скачать смету ↓</button></dialog>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Слой — мастерская кухонь в Астрахани</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/demos/atelier.css"><body class="wood">
+<header><a href="#" class="mark"><svg width="37" height="32" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 38 32"><path d="M2 9L19 2L36 9L19 16ZM2 16L19 23L36 16M2 23L19 30L36 23"/></svg>слой</a><nav><a href="#collection">Коллекция</a><a href="#calc">Смета</a><a href="#shop">Мастерская</a></nav><a class="under" href="#calc">Рассчитать кухню ↘</a></header>
+<main><section id="collection"><figure><img id="photo" fetchpriority="high" src="/demos/0.webp" alt="Кухня со шпоном ореха"><div class="turn"><button id="prev" aria-label="Предыдущая кухня">←</button><span id="num">01 / 03</span><button id="next" aria-label="Следующая кухня">→</button></div></figure>
+<div class="catalog"><span class="tag">Кухни на заказ &nbsp; / &nbsp; Астрахань</span><h1 id="title">Орех</h1><p id="copy"></p>
+<div id="tones"><button><img src="/demos/0.webp" alt="">Орех</button><button><img src="/demos/1.webp" alt="">Шалфей</button><button><img src="/demos/2.webp" alt="">Мел</button></div>
+<div class="row"><span id="rate"></span><a class="cta" href="#calc">Собрать смету</a></div>
+<small>Цена за погонный метр с корпусами и фурнитурой. Столешницу и монтаж можно добавить отдельно.</small></div></section>
+<section class="wrap" id="calc"><span class="tag">Конструктор &nbsp; / &nbsp; Предварительная смета</span><h2>Под ваши размеры</h2>
+<div class="grid"><div>
+<svg viewBox="0 0 540 248" id="drawing" role="img" aria-label="Схема гарнитура сверху"></svg>
+<small>Вид сверху · Пример прямой кухни глубиной 60 см. Мойка и плита показаны для ориентира. Схема условная, в стоимость техника не входит.</small>
+<div class="row"><label for="meters">Длина гарнитура</label><b id="size"></b></div><input id="meters" type="range" min="1.5" max="8" value="3" step=".1">
+<label>Столешница<select id="topType"><option value="0">Без столешницы</option><option value="6000" selected>Ламинат · 6 000 ₽/м</option><option value="19500">Кварц · 19 500 ₽/м</option></select></label>
+<label class="check"><input type="checkbox" id="island">Остров 120 × 80 см с отдельной столешницей<b>85 000 ₽</b></label><label class="check"><input type="checkbox" id="mount" checked>Монтаж<b>8 %</b></label>
+</div>
+<aside class="receipt"><h3>Стоимость кухни</h3><div id="summary"></div><div class="price" id="sum" aria-live="polite"></div><p class="small">Без техники, мойки и доставки. Точная стоимость зависит от замера и внутреннего наполнения.</p><button id="export" class="cta">Скачать смету</button>
+<p>Сравнить с теми же опциями</p><div id="variants"></div></aside></div></section>
+<section id="shop" class="grid wrap"><img src="/demos/shop.webp" loading="lazy" alt="Столяр подгоняет соединение ящика"><div class="stack"><span class="tag">Мастерская «Слой»</span><h2>От замера до сборки</h2>
+<p>Где будет стоять кофемашина? С таких вопросов начинается планировка. От них зависят и розетки, и высота полок, и свободное место на столешнице.</p>
+<details open><summary>01  &nbsp; Что измерить дома?</summary><p>Запишите длину каждой стены, высоту от пола до потолка и расстояния до окон и труб. Для угловой кухни сложите длины двух сторон и вычтите глубину общего угла один раз.</p></details>
+<details><summary>02 &nbsp; Как выбрать отделку?</summary><p>Посмотрите на образцы у окна и при вечернем освещении. До изготовления согласуйте цвет кромки, направление рисунка, ручки и перечень фурнитуры.</p></details>
+<details><summary>03 &nbsp; Что проверить при приёмке?</summary><p>Откройте все ящики и дверцы, осмотрите стыки столешницы и зазоры между фасадами. Убедитесь, что посудомойка открывается без помех.</p></details></div></section></main><a id="follow" href="#receipt" hidden>К итогу ↓ <b></b></a>
+<footer><a href="/#work">← Все проекты OUTFRAME</a><span>Демо-проект · Цены и услуги вымышлены · ИИ-визуализации</span><a href="https://t.me/outframe_manager">Связаться с OUTFRAME ↗</a></footer>
 <script>
-const data=[['ореха','Орех','Шпон с вертикальным рисунком и остров из светлого камня. Высокие шкафы скрывают технику и оставляют рабочую поверхность свободной.',78000],['шалфея','Шалфей','Матовые фасады и открытые полки из дуба. Угловая планировка оставляет у окна место для завтрака вдвоём.',56000],['белого мела','Мел','Ровная линия светлых фасадов и тонкая столешница из стали. Посуда и запасы помещаются в глубоких нижних ящиках.',49000]]
-let current=0
-const rub=x=>Math.round(x).toLocaleString('ru')+' ₽'
-function estimate(){
- const length=+meters.value,base=length*data[current][3],stone=length*+topType.value,extras=island.checked?85000:0,fee=mount.checked?(base+stone+extras)*.08:0
- size.textContent=length.toLocaleString('ru')+' м'
- summary.textContent=['Корпуса, фасады и фурнитура · '+rub(base),stone?topType.selectedOptions[0].text.split(' ·')[0]+' · '+rub(stone):'Без столешницы',extras?'Остров · '+rub(extras):'',fee?'Монтаж · '+rub(fee):''].filter(Boolean).join('\n')
- sum.textContent=rub(base+stone+extras+fee)
+const $=id=>document.getElementById(id), rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽'
+let printing=false
+function save(name,lines){
+ if(printing){
+ const paper=document.createElement('div')
+ paper.id='paper'
+ paper.textContent=[name,'',...lines,'','Демонстрационный расчёт OUTFRAME.','Заявка не отправлена.'].join('\n')
+ document.body.append(paper)
+ window.print()
+ paper.remove()
+ return
+ }
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+name+'\n\n'+lines.join('\n')+'\n\nДемонстрационный расчёт OUTFRAME. Данные не отправлены.'],{type:'text/plain;charset=utf-8'}))
+ a.download=name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-function show(i){current=i%3;const [color,title,copy,price]=data[current];number.textContent=current+1;tone.textContent=color;description.textContent=copy;caption.textContent='0'+(current+1)+'　/　'+title;if(window.animateIn){animateIn(description);animateIn(tone);if(motionOK)photo.animate([{opacity:.3,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}],{duration:570})}photo.src=current+'.png';photo.alt='Кухня в тоне '+color;rate.textContent='от '+rub(price)+' / м';material.textContent=title+' · '+rub(price)+' за метр';document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',current===j);b.onclick=()=>show(j)});estimate()}
+const today=new Date()
+today.setMinutes(today.getMinutes()-today.getTimezoneOffset())
+const iso=d=>d.toISOString().slice(0,10), nice=s=>s.split('-').reverse().join('.')
+
+const data=[
+ ['Орех',78000,'#905938','Вертикальный рисунок шпона продолжается от дверцы к дверце. В высоких шкафах помещается техника, а на острове остаётся место для готовки.'],
+ ['Шалфей',56000,'#939983','Матовые зелёные фасады и открытые полки из дуба. Гарнитур огибает угол, оставляя у окна место для завтрака вдвоём.'],
+ ['Мел',49000,'#efede6','Гладкие белые фасады без выступающих ручек. Под тонкой столешницей из стали спрятаны глубокие ящики для посуды.']
+]
+let current=0,quote=[]
+function estimate(){
+ const m=+$('meters').value,w=m*60,x=(540-w)/2,count=Math.round(m/.6),label=m.toLocaleString('ru')+' м'
+ $('size').textContent=label
+ $('meters').setAttribute('aria-valuetext',label)
+ $('drawing').innerHTML='<g stroke="#53483b" fill="none"><path d="M'+x+' 57v-16v8h'+w+'v-8v16"/><rect x="'+x+'" y="66" width="'+w+'" height="36" fill="'+data[current][2]+'"/>'+Array.from({length:count-1},(_,i)=>'<path d="M'+(x+w*(i+1)/count)+' 66v36"/>').join('')+($('island').checked?'<rect x="234" y="162" width="72" height="48" fill="'+data[current][2]+'"/>':'')+'</g><g text-anchor="middle" fill="#382f25" font-size="21"><text x="270" y="34">'+label+'</text><text x="270" y="'+($('island').checked?238:206)+'">'+($('island').checked?'120 × 80 см':'Без острова')+'</text></g>'
+ const top=m*+$('topType').value,island=$('island').checked?85000:0
+ const cost=i=>Math.round(m*data[i][1]+top+island),total=i=>Math.round(cost(i)*($('mount').checked?1.08:1))
+ const rows=[[data[current][0]+' · '+label,m*data[current][1]],[$('topType').selectedOptions[0].text.split(' ·')[0],top],['Остров',island],['Монтаж',total(current)-cost(current)]]
+ const center=x+w/count/2, hob=x+w-w/count/2
+ $('drawing').insertAdjacentHTML('beforeend',`<g stroke="#483829" stroke-width="1.2" fill="#faf8f3">
+ <g transform="translate(${center} 84)"><rect x="-13" y="-13" width="26" height="27" rx="4"/><circle cy="3" r="2"/><path d="M0 -16v9"/></g>
+ <g transform="translate(${hob} 84)"><rect x="-14" y="-14" width="28" height="28" rx="2"/><circle cx="-6" cy="-6" r="4"/><circle cx="6" cy="-6" r="5"/><circle cx="-6" cy="6" r="5"/><circle cx="6" cy="6" r="4"/></g>
+ <path d="M${center} 103l-12 22h-26M${hob} 103l12 22h26" fill="none"/></g>
+ <g fill="#382f25" font-size="17"><text x="${Math.max(34,center-15)}" y="148" text-anchor="middle">Мойка</text><text x="${Math.min(506,hob+15)}" y="148" text-anchor="middle">Плита</text></g>`)
+ $('summary').innerHTML=rows.map(([t,v])=>'<div class="row">'+t+'<b>'+rub(v)+'</b></div>').join('')
+ $('sum').textContent=rub(total(current))
+ quote=rows.map(([t,v])=>t+' — '+rub(v)).concat(['Итого '+$('sum').textContent,'Без техники, мойки и доставки.'])
+ $('variants').innerHTML=data.map(([name,,color],i)=>'<button class="row" aria-pressed="'+(i===current)+'"><i style="background:'+color+'"></i>'+name+'<b>'+rub(total(i))+'</b></button>').join('')
+ ;[...$('variants').children].forEach((el,i)=>el.onclick=()=>{show(i);$('variants').children[i].focus({preventScroll:true})})
+}
+function show(index){
+ current=(index+3)%3
+ const [name,price,,text]=data[current]
+ $('photo').src='/demos/'+current+'.webp';$('photo').alt='Кухня «'+name+'»'
+ $('title').textContent=name;$('copy').textContent=text;$('rate').textContent='от '+rub(price)+' / м'
+ $('num').textContent='0'+(current+1)+' / 03'
+ ;[...$('tones').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===current);b.onclick=()=>show(i)})
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('photo').animate([{opacity:.55},{opacity:1}],{duration:350})
+ estimate()
+}
+$('next').onclick=()=>show(current+1);$('prev').onclick=()=>show(current-1)
+$('calc').oninput=estimate;$('export').onclick=()=>save('Слой — смета',quote)
 show(0)
-</script><script src="motion.js"></script></html>
 
-
-
+const receipt=document.querySelector('.receipt')
+const printButton=document.createElement('button')
+printButton.type='button';printButton.className='under print';printButton.textContent='Распечатать или сохранить PDF'
+printButton.onclick=()=>{printing=true;try{$('export').click()}finally{printing=false}}
+receipt.append(printButton)
+const jump=$('follow')
+jump.href='#'+(receipt.id||(receipt.id='receipt'))
+function track(){
+ if(document.querySelector('#estimate button:disabled'))printButton.disabled=true;else printButton.disabled=false
+ const start=$('calc').getBoundingClientRect().top
+ const value=document.querySelector('#sum')?.textContent||''
+ jump.hidden=!(start<innerHeight*.45&&receipt.getBoundingClientRect().top>innerHeight-60&&value.includes('₽'))
+ jump.lastChild.textContent=value
+}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track)
+document.addEventListener('input',track)
+document.addEventListener('change',track)
+document.addEventListener('click',track)
+track()
+</script></body></html>

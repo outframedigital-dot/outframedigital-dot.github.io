@@ -1,42 +1,139 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BLACKLINE — детейлинг в Астрахани | Концепт OUTFRAME</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:#090909;color:white;font:16px Arial;--red:#ed2832}body,h1,h2{margin:0}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{padding:24px 6%;border-bottom:1px solid #333}a,button{color:inherit;text-decoration:none;cursor:pointer;transition:.25s}a:hover{color:#ff5055}strong{font:italic 1000 21px Arial;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:7px;height:16px;background:var(--red);transform:skew(-22deg);box-shadow:10px 0 var(--red);margin-right:17px}nav,button{font:bold 14px Arial}button{background:var(--red);border:none;padding:18px 26px;border-radius:4px}button:hover{background:#bd1521;transform:translateY(-2px)}header button{background:transparent;border:1px solid #666;padding:12px 20px}
-main{position:relative;isolation:isolate;min-height:82svh;display:grid;align-content:center;justify-items:start;padding:7vw 6%;overflow:hidden}main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050505 3%,#050505e8 25%,transparent 66%),linear-gradient(transparent 75%,#090909),url(after.webp) right center/80% auto no-repeat;animation:zoom 1.4s ease-out}small{font:bold 11px Arial;letter-spacing:2px;text-transform:uppercase}small:before{content:"";display:inline-block;background:var(--red);width:32px;height:2px;vertical-align:middle;margin-right:14px}h1,h2{font-weight:900;letter-spacing:-.06em;line-height:.96}h1{font-size:7vw;margin:30px 0 0}i{color:var(--red);font-style:normal}p{color:#bbb;line-height:1.55;margin:22px 0 30px}main p{font-size:18px}section{margin:0 6%;padding:70px 0;border-top:1px solid #353535}h2{font-size:clamp(36px,5vw,82px);margin:22px 0 44px}.row{width:100%;text-align:left;background:none;border-top:1px solid #333;border-radius:0;padding:28px 0;font-size:clamp(18px,2.4vw,36px)}.row:hover{background:#171717}.row span{margin-left:auto;font:16px Arial;white-space:nowrap}.row i{font-size:26px}
-figure{margin:0;position:relative;--x:50%}img{width:100%;display:block}img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}figure input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}figure:focus-within{outline:2px solid white}b{position:absolute;top:0;left:var(--x);height:100%;border-left:2px solid white}b:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--red);padding:12px;border-radius:50%}footer{flex-wrap:wrap;font-size:14px;border-top:1px solid #333}dialog{background:#171717;color:white;border:1px solid #444;width:min(420px,92%);padding:28px}dialog::backdrop{background:#000c}select,dialog input{display:block;width:100%;padding:14px;margin:10px 0 20px;font-size:16px}dialog button:first-child{float:right;padding:6px 12px;background:none;font-size:24px}dialog h2{margin-bottom:20px;font-size:34px}
-@keyframes zoom{from{transform:scale(1.06)}}@keyframes rise{from{opacity:0;transform:translateY(25px)}}@supports(animation-timeline:view()){section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
-@media(max-width:760px){nav{display:none}header{padding:16px 5%}header button{padding:10px}strong{font-size:17px}main{align-content:start;padding:48px 5% 62vw;min-height:0}main:before{background:linear-gradient(#090909 calc(100% - 65vw),transparent calc(100% - 42vw)),url(after.webp) 80% bottom/119% auto no-repeat}h1{font-size:12vw;margin-top:22px}main p{font-size:15px}section{padding:46px 0}.row span{font-size:14px}footer{gap:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section,main:before{animation:none}}
-@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
-main button{box-shadow:0 6px 45px #ef17274a}main a{margin-top:24px;border-bottom:1px solid #888;padding-bottom:5px}
-#pick{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}#pick img{aspect-ratio:1;object-fit:cover}#pick h2{font-size:clamp(34px,4vw,70px);margin-bottom:20px}#issues button{background:#242424;padding:12px;margin:4px 2px}#issues button[aria-pressed=true]{background:#e21a2d}#advice{border-left:3px solid var(--red);padding-left:16px;margin:24px 0}#advice p{margin:10px 0}#advice h3{margin:0;font-size:24px}figure:after,figure:before{position:absolute;top:8%;background:#000a;z-index:2;padding:8px 12px;font-size:12px;pointer-events:none}figure:before{content:"ДО";left:5%}figure:after{content:"ПОСЛЕ";right:5%}dialog{max-height:92svh}dialog p{margin:14px 0}
-@media(min-width:761px){main:before{background-size:cover,cover,87% auto}main h1{font-size:6.3vw}}
-@media(max-width:850px){#pick{display:block}#pick img{aspect-ratio:1.75;margin-bottom:32px}}
-@media(prefers-reduced-motion:no-preference){main:before{animation:zoom 3s ease-out}main button{animation:flash 2s 2}@keyframes flash{50%{box-shadow:0 0 42px #ff15368c}}}
-</style>
-<header><strong>BLACKLINE</strong><nav><a href="#services">Услуги и цены</a><a href="#work">До и после</a><a href="#contact">Контакты</a></nav><button onclick="book()">Записаться ↗</button></header>
-<main><small>Детейлинг • Астрахань</small><h1>Глубокий блеск<i>.</i><br>Чистые линии<i>.</i></h1><p>Полировка, керамика и бережный уход<br>за кузовом и салоном автомобиля.</p><button onclick="location.hash='pick'">Подобрать уход →</button><a href="#work">Сравнить до и после ↓</a></main>
-<section id="pick"><img class="reveal" loading="lazy" src="detail.webp" alt="Мастер полирует капот"><div><small>Подбор ухода</small><h2>Что вас беспокоит<i>?</i></h2><div id="issues"></div><div id="advice" aria-live="polite"></div><button id="choose">Выбрать дату ↗</button></div></section>
-<section id="services"><small>Прайс</small><h2>Услуги и цены</h2></section>
-<section id="work"><small>Porsche 911　 /　 мойка кузова</small><h2>До и после</h2><figure><img src="after.webp" alt="Чистый кузов"><img src="before.webp" alt="Кузов до мойки"><b></b><input type="range" aria-label="Сравнить до и после" oninput="this.parentNode.style.setProperty('--x',this.value+'%')"></figure><p>Двигайте ползунок для сравнения. Оба изображения созданы с помощью ИИ.</p></section>
-<footer id="contact"><a href="/#work">← Все проекты</a><strong>BLACKLINE</strong><span>Демо-проект OUTFRAME · Цены условные</span><a href="mailto:outframe.digital@gmail.com">Почта OUTFRAME ↗</a><a href="https://t.me/outframe_manager" target="_blank" rel="noopener">Авторы · @outframe_manager ↗</a></footer>
-<dialog id="modal"><button aria-label="Закрыть" onclick="modal.close()">×</button><h2>Запись</h2><p>Демонстрация. Заявка никуда не отправляется.</p><form><label>Услуга<select id="service"></select></label><label>Кузов<select id="car"><option value="1">Седан или купе</option><option value="1.2">Кроссовер (+20%)</option><option value="1.4">Большой внедорожник (+40%)</option></select></label><p id="quote"></p><label>Желаемая дата<input type="date" required id="day"></label><button>Проверить заявку →</button></form><p id="result" aria-live="polite"></p><button hidden id="saveCar" onclick="downloadPlan('BLACKLINE',result.textContent)">Скачать расчёт ↓</button></dialog>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BLACKLINE — Детейлинг в Астрахани</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/demos/atelier.css"><link rel="stylesheet" href="/demos/scenes.css"><body class="bl">
+
+<header><a href="#" aria-label="Blackline"><svg width="66" height="32" viewBox="0 0 74 34" fill="currentColor"><path fill-rule="evenodd" d="M12 2H36Q49 2 38 16Q46 18 32 32H0L7 15H27L29 10H9ZM13 25H27L29 21H15Z"/><path d="M48 2H59L50 24H73L70 32H36Z"/></svg></a>
+<nav><a href="#work">До и после</a><a href="#services">Услуги и цены</a><a href="#faq">До визита</a></nav><a class="cta" href="#services">Рассчитать стоимость</a></header>
+<main><section class="stage">
+<div class="vehicle" id="vehicle"><img src="/demos/gt.webp" fetchpriority="high" alt="Porsche 911 в студии, вид сбоку">
+<button class="dot" style="left:28%;top:68%" aria-label="Диски и арки — мойка"></button>
+<button class="dot" style="left:42%;top:57%" aria-label="Кузов — полировка"></button>
+<button class="dot" style="left:55%;top:46%" aria-label="Салон — химчистка"></button>
+<button class="dot" style="left:76%;top:54%" aria-label="Защита кузова — керамика"></button></div>
+<div class="nameplate"><h1>BLACKLINE</h1><p>Детейлинг-студия &nbsp; / &nbsp; Астрахань</p></div>
+<div class="control"><div id="caption" aria-live="polite"></div><div class="arrows"><button id="back" aria-label="Предыдущая зона">←</button><button id="forward" aria-label="Следующая зона">→</button></div></div>
+</section><section id="work" class="wrap"><div class="grid"><figure id="compare"><img loading="lazy" src="/demos/before.webp" alt="Кузов с дорожной грязью"><img src="/demos/after.webp" alt="Чистый кузов"><b>До</b><b>После</b><i>↔</i><input id="split" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после мойки"></figure>
+<div class="stack"><span class="tag">Porsche 911 &nbsp; / &nbsp; Демонстрация</span><h2>До и после мойки</h2><p>Потяните за разделитель, чтобы увидеть разницу на капоте и переднем бампере. Только после очистки под лампой можно понять, нужна ли полировка.</p><p class="small muted">ИИ-визуализация результата. Мойка не удаляет царапины.</p><button class="under" id="wash">К мойке от 2 500 ₽ ↓</button></div></div></section>
+<section id="services" class="wrap grid"><div><span class="tag">Расчёт стоимости</span><h2>Услуги и цены</h2>
+<label class="bodytype">Тип кузова<select id="car"><option value="1">Седан или купе</option><option value="1.2">Кроссовер (+20%)</option><option value="1.4">Большой внедорожник (+40%)</option></select></label>
+<div id="items"></div></div>
+<form class="receipt" id="estimate"><h3>Ваш расчёт</h3><div id="lines"></div><div class="price" aria-live="polite" id="sum"></div><p class="small" id="duration"></p><label>Желаемая дата<input type="date" id="day"></label><p class="small muted">Цена уточняется после осмотра. Дата нужна для вашего плана. Демо не создаёт запись.</p><button class="cta">Скачать расчёт</button></form></section>
+<section class="wrap grid" id="faq"><img loading="lazy" src="/demos/detail.webp" alt="Мастер полирует капот машинкой"><div><h2>До визита</h2>
+<details open><summary>Когда стоит полировать кузов?</summary><p>Если под направленным светом заметна мелкая паутинка. Сначала мастер измеряет толщину покрытия и делает пробный участок. Сколы и глубокие царапины требуют ремонта.</p></details>
+<details><summary>Нужна ли полировка под керамику?</summary><p>Зависит от состояния лака. Покрытие облегчает последующие мойки, но не скрывает дефекты. Полировку можно добавить в расчёт отдельно.</p></details>
+<details><summary>Как подготовить салон?</summary><p>Заберите личные вещи из карманов дверей, бардачка и багажника. Расскажите, чем уже пытались вывести пятна. На сушку заложено время в расчёте.</p></details></div></section></main><a id="follow" href="#receipt" hidden>К итогу ↓ <b></b></a>
+<footer><a href="/#work">← Все проекты OUTFRAME</a><span>Демо-проект · Цены и услуги вымышлены · ИИ-визуализации</span><a href="https://t.me/outframe_manager">Связаться с OUTFRAME ↗</a></footer>
 <script>
-for(const [name,price] of [['Детейлинг-мойка','2 500'],['Полировка кузова','12 000'],['Керамическое покрытие','18 000'],['Химчистка салона','8 000']]){
-const btn=document.createElement('button');btn.className='row';btn.innerHTML=name+'<span>от '+price+' ₽</span><i>↗</i>';btn.onclick=()=>book(name);services.append(btn);service.add(new Option(name,name))}
-const tasks=[['Дорожный налёт','Промоем арки и диски, уберём дорожную плёнку с кузова и просушим зеркала и стыки.','1,5 часа',2500],['Мелкие царапины','Проверим толщину лака и сделаем пробный участок. Полировка сглаживает мелкую паутинку. Сколы и глубокие царапины останутся.','1 день',12000],['Сложно отмыть кузов','Очистим и обезжирим лак, нанесём защитный состав. Вода собирается в капли, грязь проще смыть. Полировку считаем отдельно.','2 дня',18000],['Пятна на сиденьях','Проверим средство на скрытом участке, почистим обивку, коврики и потолок, затем высушим салон.','1 день',8000]]
-function cost(i,m=1){return 'от '+Math.round(tasks[i][3]*m).toLocaleString('ru')+' ₽'}
-tasks.forEach(([issue,desc,time],i)=>{
- let el=document.createElement('button');el.textContent=issue;issues.append(el)
- el.onclick=()=>{Array.from(issues.children).forEach(b=>b.setAttribute('aria-pressed',el===b));advice.innerHTML='<h3>'+service.options[i].text+'</h3><p>'+desc+'</p>'+time+' · '+cost(i);if(window.animateIn)animateIn(advice);choose.onclick=()=>book(service.options[i].value)}
-})
-issues.firstChild.click()
-function refresh(){saveCar.hidden=true;result.textContent='';quote.textContent=cost(service.selectedIndex,+car.value)+' · '+tasks[service.selectedIndex][2]+' · Точнее после осмотра'}
-function book(name){service.value=name||service.options[0].value;day.min=new Date().toLocaleDateString('sv-SE');day.value='';result.textContent='';refresh();modal.showModal()}
-document.querySelector('form').oninput=refresh
-document.querySelector('form').onsubmit=e=>{e.preventDefault();result.textContent=[service.value,car.selectedOptions[0].text,day.value.split('-').reverse().join('.'),quote.textContent,'Демо. Запись не создана.'].join(' · ');saveCar.hidden=false;saveCar.scrollIntoView({block:'nearest'})}
-</script><script src="demo.js"></script></html>
+const $=id=>document.getElementById(id), rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽'
+let printing=false
+function save(name,lines){
+ if(printing){
+ const paper=document.createElement('div')
+ paper.id='paper'
+ paper.textContent=[name,'',...lines,'','Демонстрационный расчёт OUTFRAME.','Заявка не отправлена.'].join('\n')
+ document.body.append(paper)
+ window.print()
+ paper.remove()
+ return
+ }
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+name+'\n\n'+lines.join('\n')+'\n\nДемонстрационный расчёт OUTFRAME. Данные не отправлены.'],{type:'text/plain;charset=utf-8'}))
+ a.download=name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+const today=new Date()
+today.setMinutes(today.getMinutes()-today.getTimezoneOffset())
+const iso=d=>d.toISOString().slice(0,10), nice=s=>s.split('-').reverse().join('.')
 
+$('split').oninput=e=>$('compare').style.setProperty('--pos',e.target.value+'%')
+const services=[
+ ['Детейлинг-мойка',2500,'Дорожный налёт. Очищаем диски и арки, промываем кузов и сушим стыки.', '1,5 часа'],
+ ['Полировка кузова',12000,'Мелкие царапины. Проверка лака, пробный участок и коррекция блеска. Мойка включена.', '1 день'],
+ ['Керамика',18000,'Защита лака. Мойка, обезжиривание, нанесение и выдержка покрытия.', '2 дня'],
+ ['Химчистка салона',8000,'Пятна на обивке. Чистка сидений, ковров, потолка и сушка салона.', '1 день']
+]
+$('items').innerHTML=services.map(([name,,desc,time],i)=>'<label class="check"><input type="checkbox" '+(i?'':'checked')+'><span>'+name+'<small>'+time+' · '+desc+'</small></span><b></b></label>').join('')
+const boxes=[...$('items').querySelectorAll('input')]
+$('day').min=iso(today)
+let lines=[]
+function calculate(){
+ const included=boxes[1].checked||boxes[2].checked
+ if(included&&!boxes[0].disabled)boxes[0].dataset.restore=String(boxes[0].checked)
+ if(included)boxes[0].checked=true
+ else if(boxes[0].disabled)boxes[0].checked=boxes[0].dataset.restore==='true'
+ boxes[0].disabled=included
+ const prices=services.map((s,i)=>i===0&&included?0:Math.round(s[1]*$('car').value))
+ let total=0,days=0
+ lines=[]
+ services.forEach(([name,,,time],i)=>{
+ const fee=prices[i]
+ boxes[i].parentElement.lastChild.textContent=fee?rub(fee):'Включено'
+ if(i===0&&included){lines.push([name,'Включено']);return}
+ if(!boxes[i].checked)return
+ total+=fee;days+=i===0?0:parseInt(time);lines.push([name,rub(fee)])
+ })
+ $('lines').innerHTML=lines.map(([s,c])=>'<div class="row">'+s+'<b>'+c+'</b></div>').join('')
+ $('sum').textContent=total?'от '+rub(total):'Выберите услугу'
+ $('duration').textContent=total?'Ориентир по времени — '+(days?days+(days===1?' день':' дня')+(boxes[0].checked&&!included?' и 1,5 часа':''):'1,5 часа'):''
+ $('estimate').querySelector('button').disabled=!total
+}
+$('car').onchange=$('items').onchange=calculate
+$('wash').onclick=()=>{boxes[0].checked=true;boxes[0].dataset.restore='true';calculate();$('services').scrollIntoView()}
+$('estimate').onsubmit=e=>{e.preventDefault();save('BLACKLINE — уход',[$('car').selectedOptions[0].text,...lines.map(x=>x.join(' — ')),$('sum').textContent,$('duration').textContent,nice($('day').value)])}
+calculate()
 
+const receipt=document.querySelector('.receipt')
+const printButton=document.createElement('button')
+printButton.type='button';printButton.className='under print';printButton.textContent='Распечатать или сохранить PDF'
+printButton.onclick=()=>{printing=true;try{$('estimate').requestSubmit()}finally{printing=false}}
+receipt.append(printButton)
+const jump=$('follow')
+jump.href='#'+(receipt.id||(receipt.id='receipt'))
+function track(){
+ if(document.querySelector('#estimate button:disabled'))printButton.disabled=true;else printButton.disabled=false
+ const start=$('services').getBoundingClientRect().top
+ const value=document.querySelector('#sum')?.textContent||''
+ jump.hidden=!(start<innerHeight*.45&&receipt.getBoundingClientRect().top>innerHeight-60&&value.includes('₽'))
+ jump.lastChild.textContent=value
+}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track)
+document.addEventListener('input',track)
+document.addEventListener('change',track)
+document.addEventListener('click',track)
+track()
 
-
-
+const pins=[...document.querySelectorAll('.dot')]
+let active=-1
+function view(i){
+ active=i
+ const index=[0,1,3,2][i]
+ const stage=$('vehicle')
+ pins.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ stage.style.setProperty('--shift',i<0?'0%':(50-parseFloat(pins[i].style.left))*.42+'%')
+ stage.classList.toggle('zoom',i>=0)
+ $('caption').innerHTML=i<0?'<strong>Уход за кузовом и салоном</strong><span>Выберите точку на автомобиле, чтобы узнать цену услуги.</span>':
+ '<strong>'+services[index][0]+' · от '+rub(services[index][1])+'</strong><span>'+services[index][2]+'</span><button class="under" id="pick">К расчёту ↓</button><button class="under" id="resetView">Общий вид</button>'
+ if(i>=0){
+ $('pick').onclick=()=>{
+ if(!index){$('wash').click();return}
+ boxes[index].checked=true;calculate();$('services').scrollIntoView()
+ }
+ $('resetView').onclick=()=>{view(-1);pins[i].focus({preventScroll:true})}
+ }
+}
+pins.forEach((b,i)=>b.onclick=()=>view(active===i?-1:i))
+$('forward').onclick=()=>view((active+1)%4)
+$('back').onclick=()=>view(active<0?3:(active+3)%4)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')view(-1)})
+view(-1)
+const compare=$('compare'), handle=$('split')
+let sweep
+function stopSweep(){sweep?.disconnect();compare.getAnimations().forEach(a=>a.cancel())}
+for(const event of ['pointerdown','keydown','focusin','input'])compare.addEventListener(event,stopSweep)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && CSS.registerProperty){
+ CSS.registerProperty({name:'--pos',syntax:'<percentage>',inherits:true,initialValue:'50%'})
+ sweep=new IntersectionObserver(entries=>{
+ if(!entries.some(item=>item.intersectionRatio>=.45))return
+ sweep.disconnect()
+ compare.animate([{'--pos':'50%'},{'--pos':'84%'},{'--pos':'50%'}],{duration:1800,easing:'ease-in-out'})
+ },{threshold:.45})
+ sweep.observe(compare)
+}
+</script></body></html>
